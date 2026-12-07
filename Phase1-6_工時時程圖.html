@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nancy Taiwan Mandarin｜Phase 1–6 時程圖</title>
+<style>
+:root{
+  --paper:#fcfaf2; --paper-dot:#d6cfbe; --ink:#2b2926; --ink-light:#625d54; --pencil:#8c8578;
+  --sticky-yellow:#fff3a1; --sticky-pink:#ffd8d8; --sticky-green:#d9f5d4; --sticky-blue:#d6ecff; --sticky-purple:#eadcff; --sticky-gray:#ece8df;
+  --marker-yellow:rgba(255,232,82,.72); --marker-pink:rgba(255,168,168,.55); --marker-green:rgba(162,235,160,.55); --marker-blue:rgba(155,212,255,.55);
+  --red-ink:#c62828;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 24px 64px;color:var(--ink);background-color:var(--paper);
+  background-image:radial-gradient(var(--paper-dot) 1.2px,transparent 1.2px);background-size:22px 22px;
+  font-family:"Segoe Print","Bradley Hand","Comic Sans MS","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  line-height:1.55;letter-spacing:.02em}
+.board{max-width:1480px;margin:0 auto}
+.marker-y{background:linear-gradient(transparent 52%,var(--marker-yellow) 52%);padding:0 4px}
+.marker-p{background:linear-gradient(transparent 52%,var(--marker-pink) 52%);padding:0 4px}
+.marker-g{background:linear-gradient(transparent 52%,var(--marker-green) 52%);padding:0 4px}
+.red{color:var(--red-ink);font-weight:800}
+
+.sketch-header{padding:18px 24px;margin-bottom:30px;background:#fffdf7;border:2.5px solid var(--ink);
+  border-width:2.5px 3px 3.5px 2px;border-radius:24px 6px 20px 8px/8px 22px 6px 24px;box-shadow:4px 5px 0 rgba(43,41,38,.14);transform:rotate(-.3deg)}
+.sketch-header h1{margin:0 0 6px;font-size:1.65rem;font-weight:800}
+.sketch-header p{margin:0;color:var(--ink-light);font-size:.92rem}
+
+.sec-title{display:flex;align-items:baseline;gap:12px;margin:38px 0 18px;padding-bottom:6px;border-bottom:2.5px dashed var(--pencil)}
+.badge{display:inline-block;padding:2px 12px;font-size:.9rem;font-weight:800;background:var(--ink);color:#fffdf7;
+  border-radius:16px 5px 14px 6px/6px 16px 5px 14px;transform:rotate(-1.5deg)}
+.sec-title h2{margin:0;font-size:1.3rem}
+
+/* ===== 大數字 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:14px 16px;text-align:center;border:2.2px solid var(--ink);box-shadow:3px 4px 0 rgba(43,41,38,.15);
+  border-radius:18px 6px 16px 5px/6px 16px 5px 18px}
+.stat:nth-child(1){background:var(--sticky-yellow);transform:rotate(-1deg)}
+.stat:nth-child(2){background:var(--sticky-blue);transform:rotate(.8deg)}
+.stat:nth-child(3){background:var(--sticky-pink);transform:rotate(-.6deg)}
+.stat:nth-child(4){background:var(--sticky-green);transform:rotate(1deg)}
+.stat .big{font-size:1.9rem;font-weight:900;line-height:1.15}
+.stat .lbl{font-size:.82rem;color:var(--ink-light)}
+
+/* ===== 甘特時程 ===== */
+.gantt{padding:22px 24px 16px;background:#fffdf7;border:2.4px solid var(--ink);border-width:2.4px 3px 3.4px 2px;
+  border-radius:22px 7px 20px 8px/8px 20px 7px 22px;box-shadow:4px 5px 0 rgba(43,41,38,.12)}
+.g-row{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center;margin:10px 0}
+.g-lbl{font-size:.9rem;font-weight:800;padding:6px 10px;background:var(--c);border:2px solid var(--ink);
+  border-radius:12px 4px 10px 4px/4px 10px 4px 12px;transform:rotate(-1deg)}
+.g-lbl small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-light)}
+.track{position:relative;height:54px;
+  background-image:repeating-linear-gradient(90deg,rgba(140,133,120,.28) 0 1px,transparent 1px calc(100%/15))}
+.bar{position:absolute;height:22px;display:flex;align-items:center;padding:0 8px;font-size:.74rem;white-space:nowrap;
+  border:2px solid var(--ink);border-radius:10px 3px 9px 4px/4px 9px 3px 10px}
+.bar.opt{top:3px;background:var(--c);box-shadow:2px 2px 0 rgba(43,41,38,.18)}
+.bar.con{top:29px;background:repeating-linear-gradient(135deg,var(--c) 0 6px,#fff 6px 10px);border-style:dashed}
+.axis{display:grid;grid-template-columns:190px 1fr;gap:14px}
+.axis .ticks{position:relative;height:22px;font-size:.72rem;color:var(--ink-light)}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.g-legend{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:.8rem;color:var(--ink-light)}
+.sw{display:inline-block;width:34px;height:14px;vertical-align:middle;margin-right:6px;border:1.8px solid var(--ink);border-radius:5px}
+.sw.o{background:var(--sticky-yellow)}
+.sw.c{background:repeating-linear-gradient(135deg,var(--sticky-yellow) 0 6px,#fff 6px 10px);border-style:dashed}
+.contract{position:relative;margin:6px 0 0 204px;height:46px}
+.contract .brk{position:absolute;top:0;height:16px;border:2.4px solid var(--red-ink);border-top:none;border-radius:0 0 10px 10px}
+.contract .txt{position:absolute;top:18px;font-size:.8rem;color:var(--red-ink);font-weight:800;white-space:nowrap}
+
+/* ===== 工時長條 ===== */
+.hours{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.h-chart{padding:18px 22px;background:#fffdf7;border:2.4px solid var(--ink);border-radius:20px 6px 18px 8px/8px 18px 6px 20px;
+  box-shadow:4px 5px 0 rgba(43,41,38,.12)}
+.h-row{display:grid;grid-template-columns:150px 1fr 96px;gap:12px;align-items:center;margin:9px 0;font-size:.86rem}
+.h-track{position:relative;height:22px}
+.h-low{position:absolute;left:0;top:0;bottom:0;background:var(--c);border:2px solid var(--ink);border-radius:8px 3px 7px 3px}
+.h-high{position:absolute;top:0;bottom:0;border:2px dashed var(--ink);border-left:none;border-radius:0 8px 8px 0;
+  background:repeating-linear-gradient(135deg,var(--c) 0 6px,#fff 6px 10px)}
+.h-num{font-weight:800;text-align:right}
+.side-notes{display:grid;gap:16px}
+.sn{padding:10px 14px;font-size:.84rem;border:2px solid var(--ink);box-shadow:3px 4px 0 rgba(43,41,38,.14)}
+.sn b{display:block;margin-bottom:3px}
+.sn:nth-child(1){background:var(--sticky-pink);transform:rotate(1.4deg)}
+.sn:nth-child(2){background:var(--sticky-yellow);transform:rotate(-1deg)}
+.sn:nth-child(3){background:var(--sticky-blue);transform:rotate(.8deg)}
+
+/* ===== 各階段工作項 ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:14px 16px 12px;background:#fffdf7;border:2.2px solid var(--ink);border-width:2.2px 2.8px 3.2px 2px;
+  border-radius:20px 6px 18px 7px/7px 18px 6px 20px;box-shadow:3px 4px 0 rgba(43,41,38,.13)}
+.card:nth-child(odd){transform:rotate(-.4deg)}
+.card:nth-child(even){transform:rotate(.35deg)}
+.c-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 10px;margin-bottom:8px;
+  background:var(--c);border:2px solid var(--ink);border-radius:12px 4px 10px 4px/4px 10px 4px 12px}
+.c-head h3{margin:0;font-size:1rem}
+.c-head .tot{font-size:.82rem;font-weight:800;white-space:nowrap}
+.items{list-style:none;margin:0;padding:0;font-size:.8rem}
+.items li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1.4px dotted var(--pencil)}
+.items li span:last-child{white-space:nowrap;font-weight:800}
+.risk{margin-top:9px;font-size:.76rem;padding:5px 9px;background:var(--sticky-pink);border:1.6px dashed var(--ink);border-radius:10px 3px 9px 3px}
+.dep{margin-top:6px;font-size:.74rem;color:var(--ink-light)}
+
+.legend{font-size:.8rem;color:var(--ink-light);margin-top:28px;text-align:center}
+
+/* ===== 操作說明影片 ===== */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.video-card{padding:14px 16px 16px;background:#fffdf7;border:2.2px solid var(--ink);border-width:2.2px 2.8px 3.2px 2px;
+  border-radius:20px 6px 18px 7px/7px 18px 6px 20px;box-shadow:3px 4px 0 rgba(43,41,38,.13)}
+.video-card:nth-child(1){transform:rotate(-.4deg)}
+.video-card:nth-child(2){transform:rotate(.35deg)}
+.video-card h3{margin:0 0 4px;font-size:1.02rem}
+.video-card p{margin:0 0 10px;font-size:.82rem;color:var(--ink-light)}
+.video-card video{width:100%;height:auto;display:block;background:#000;border:2px solid var(--ink);border-radius:12px 4px 10px 4px/4px 10px 4px 12px}
+.video-card .dl{margin-top:10px;font-size:.82rem}
+.video-card .dl a{color:var(--ink);font-weight:800}
+@media (max-width:1000px){
+  .videos{grid-template-columns:1fr}}
+@media (max-width:1000px){
+  .stats{grid-template-columns:1fr 1fr}.hours{grid-template-columns:1fr}.cards{grid-template-columns:1fr}
+  .g-row,.axis{grid-template-columns:110px 1fr}.contract{margin-left:124px}.h-row{grid-template-columns:100px 1fr 80px}
+  .bar{font-size:.66rem;padding:0 4px}}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="sketch-header">
+    <h1>⏱️ Nancy Taiwan Mandarin｜<span class="marker-y">Phase 1–6</span> 時程圖</h1>
+    <p>阿蘇一人開發、AI 輔助。<b>不含價格</b>，也不含 Nancy 準備素材與等待回覆的時間。</p>
+  </header>
+
+  <!-- ===== 操作說明影片 ===== -->
+  <div class="sec-title"><span class="badge">影片</span><h2>操作說明影片</h2></div>
+  <div class="videos">
+    <div class="video-card">
+      <h3>🖥️ Phase 1 操作說明 <span class="marker-y">電腦版</span></h3>
+      <p>錢與學生中樞：後台操作流程說明</p>
+      <video controls preload="metadata" src="Phase1_操作說明_電腦版.mp4"></video>
+      <div class="dl">📥 <a href="Phase1_操作說明_電腦版.mp4" download>下載影片（MP4）</a></div>
+    </div>
+    <div class="video-card">
+      <h3>📱 Phase 2 操作說明 <span class="marker-g">簡化版 v3</span></h3>
+      <p>課後回饋：簡化版操作流程說明</p>
+      <video controls preload="metadata" src="Phase2_操作說明_簡化版_v3.mp4"></video>
+      <div class="dl">📥 <a href="Phase2_操作說明_簡化版_v3.mp4" download>下載影片（MP4）</a></div>
+    </div>
+  </div>
+
+  <!-- ===== 大數字 ===== -->
+  <div class="stats">
+    <div class="stat"><div class="big">6 階段</div><div class="lbl">依序推進，每階段驗收後再往下</div></div>
+    <div class="stat"><div class="big">約 27 週</div><div class="lbl">六階段依序完成（約 6 個月）</div></div>
+    <div class="stat"><div class="big">P1＋P2</div><div class="lbl">先做：帳務課表＋課後回饋</div></div>
+    <div class="stat"><div class="big">約 9 週</div><div class="lbl">P1＋P2 完成，含中間 1 週（約 2 個月）</div></div>
+  </div>
+
+  <!-- ===== 甘特 ===== -->
+  <div class="sec-title"><span class="badge">時程</span><h2>六階段依序推進</h2></div>
+  <div class="gantt">
+    <!-- 每格 4 週，軸 0–60 週；left/width = 週 ÷ 60 -->
+    <div class="g-row"><div class="g-lbl" style="--c:var(--sticky-pink)">P1 錢與學生中樞<small>4 週</small></div>
+      <div class="track" style="--c:var(--sticky-pink)">
+        <div class="bar opt" style="left:0.00%;width:6.67%">1–4</div></div></div>
+    <div class="g-row"><div class="g-lbl" style="--c:var(--sticky-yellow)">P2 課後回饋<small>4 週</small></div>
+      <div class="track" style="--c:var(--sticky-yellow)">
+        <div class="bar opt" style="left:8.33%;width:6.67%">6–9</div></div></div>
+    <div class="g-row"><div class="g-lbl" style="--c:var(--sticky-green)">P3 教材模板與品管<small>約 5 週</small></div>
+      <div class="track" style="--c:var(--sticky-green)">
+        <div class="bar opt" style="left:15.00%;width:8.33%">10–14</div></div></div>
+    <div class="g-row"><div class="g-lbl" style="--c:var(--sticky-blue)">P4 招生與渠道<small>約 4 週</small></div>
+      <div class="track" style="--c:var(--sticky-blue)">
+        <div class="bar opt" style="left:23.33%;width:6.67%">15–18</div></div></div>
+    <div class="g-row"><div class="g-lbl" style="--c:var(--sticky-purple)">P5 複習影片<small>約 4 週</small></div>
+      <div class="track" style="--c:var(--sticky-purple)">
+        <div class="bar opt" style="left:30.00%;width:6.67%">19–22</div></div></div>
+    <div class="g-row"><div class="g-lbl" style="--c:var(--sticky-gray)">P6 產品化與總控<small>約 5 週</small></div>
+      <div class="track" style="--c:var(--sticky-gray)">
+        <div class="bar opt" style="left:36.67%;width:8.33%">23–27</div></div></div>
+
+    <div class="axis"><div></div><div class="ticks"><span style="left:0.00%">0</span><span style="left:13.33%">8 週</span><span style="left:26.67%">16</span><span style="left:40.00%">24</span><span style="left:53.33%">32</span><span style="left:66.67%">40</span><span style="left:80.00%">48</span><span style="left:93.33%">56</span></div></div>
+
+    <div class="contract">
+      <div class="brk" style="left:0;width:15.00%"></div>
+      <div class="txt" style="left:0">⬆ P1＋P2：約 9 週（含中間留 1 週試用），之後各階段驗收後再評估</div>
+    </div>
+
+    <div class="g-legend">
+      <span>直線格線＝每 4 週（約一個月）</span>
+      <span>P1 與 P2 之間留 1 週試用與驗收</span>
+    </div>
+  </div>
+
+  <!-- ===== 工時 ===== -->
+  <div class="sec-title"><span class="badge">留意</span><h2>要留意的事</h2></div>
+  <div class="side-notes" style="grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="sn"><b>📝 最常見的風險</b>Nancy 的名單、逐字稿範例或教材晚到，會拖長時程。</div>
+    <div class="sn"><b>💡 P2 最大的未知</b>手機逐字稿傳到電腦的動線，Nancy 願不願意每堂都整理，是最大的使用風險；貼回解析的辨識率也要先驗證。NotebookLM 自動放入和備課簡報不在系統內。</div>
+    <div class="sn"><b>📐 週數怎麼算</b>六階段依序完成約 27 週（約 6 個月），其中 P1 與 P2 之間留 1 週試用。後面階段會依前面的驗收結果再調整；不含等待回覆的時間。</div>
+  </div>
+
+  <!-- ===== 各階段工作項 ===== -->
+  <div class="sec-title"><span class="badge">拆解</span><h2>每階段 7–11 項工作（含溝通、測試、部署、交接）</h2></div>
+  <div class="cards">
+
+    <div class="card"><div class="c-head" style="--c:var(--sticky-pink)"><h3>P1 錢與學生中樞</h3><span class="tot">4 週</span></div>
+      <ul class="items">
+        <li><span>確認欄位、收費與取消規則、驗收案例</span></li><li><span>後台登入（只有 Nancy 與阿蘇）與資料庫建置</span></li><li><span>學生／訂單／課表後台，手機也能操作，含每週重複預排</span></li><li><span>扣堂規則、LINE Pay／PayPal 收款、台幣美金分開、月收入</span></li><li><span>首頁與學生列表提醒（剩 ≤2 堂、久未上課、待確認入帳）</span></li><li><span>匯入現有學生資料、測試、正式上線、修正</span></li><li><span>溝通、驗收、教學交接</span></li>
+      </ul>
+      <div class="risk">⚠ 名單與已付堂數沒整理、收費與取消規則沒定案，會拖長時程</div>
+      <div class="dep">依賴：Nancy 提供名單與收費規則</div></div>
+
+    <div class="card"><div class="c-head" style="--c:var(--sticky-yellow)"><h3>P2 課後回饋</h3><span class="tot">4 週</span></div>
+      <ul class="items">
+        <li><span>需求確認、開工前驗證（Google 帳號、海外學生、逐字稿動線）</span></li><li><span>資料庫擴充（課堂總結、學習進度）</span></li><li><span>課後整理視窗：貼逐字稿、老師備註</span></li><li><span>整理提示：可編輯的教學指令＋固定輸出格式，一鍵複製</span></li><li><span><span class=marker-y>AI 結果貼回：自動切成四欄、即時預覽</span></span></li><li><span>審核與修改草稿</span></li><li><span><span class=marker-y>存成這堂課的總結、更新學習進度（已掌握、去重）</span></span></li><li><span>學習歷程與一鍵複製總結（含進度、備註）</span></li><li><span>整合測試、三位學生試跑、正式上線</span></li><li><span>驗收與教學交接</span></li><li><span>課後待整理清單</span></li>
+      </ul>
+      <div class="risk">⚠ 貼回的格式辨識不穩、進度項目重複判斷，會拖長時程</div>
+      <div class="dep">依賴：P1 的學生與課堂資料；開工前驗證；備課在 NotebookLM 做</div></div>
+
+    <div class="card"><div class="c-head" style="--c:var(--sticky-green)"><h3>P3 教材模板與品管</h3><span class="tot">約 5 週</span></div>
+      <ul class="items">
+        <li><span>盤點教材、品牌基準、輸入輸出規格</span></li>
+        <li><span>簡報／A4 講義／手機圖卡模板</span></li>
+        <li><span>共用版面元件、格式轉換</span></li>
+        <li><span>第一批情境插畫與審核流程</span></li>
+        <li><span>繁體、台灣用語、TOCFL、拼音破音字檢查</span></li>
+        <li><span>樣稿檢查、修正、交付</span></li>
+        <li><span>管理、審稿、修訂、交接</span></li>
+      </ul>
+      <div class="risk">⚠ 教材晚交或風格反覆修改；拼音規則調整</div>
+      <div class="dep">依賴：P2 確認的輸出欄位＋代表教材</div></div>
+
+    <div class="card"><div class="c-head" style="--c:var(--sticky-blue)"><h3>P4 招生與渠道</h3><span class="tot">約 4 週</span></div>
+      <ul class="items">
+        <li><span>確認 LINE OA、FAQ、人工接手、通知範圍</span></li>
+        <li><span>LINE OA 設定、訊息流程、後台串接</span></li>
+        <li><span>FAQ 分類、回覆草稿、轉交 Nancy</span></li>
+        <li><span>課前提醒、作業連結、續課通知</span></li>
+        <li><span>FB 粉絲團＋社群貼文草稿</span></li>
+        <li><span>端到端測試、同意檢查、上線</span></li>
+        <li><span>溝通、審核、教學交接</span></li>
+      </ul>
+      <div class="risk">⚠ LINE OA 權限或用量限制；FAQ 沒整理</div>
+      <div class="dep">依賴：P1 帳務穩定、P2 通知所需資料</div></div>
+
+    <div class="card"><div class="c-head" style="--c:var(--sticky-purple)"><h3>P5 複習影片</h3><span class="tot">約 4 週</span></div>
+      <ul class="items">
+        <li><span>影片格式、素材規格、錄製指引</span></li>
+        <li><span>音節／高頻詞片段庫與索引</span></li>
+        <li><span>片頭片尾、字幕、單字句型版型</span></li>
+        <li><span>由課堂內容產腳本、對應片段</span></li>
+        <li><span>半自動剪輯、字幕拼音、輸出</span></li>
+        <li><span>第一支學生專屬影片＋檢查交付</span></li>
+        <li><span>溝通、素材審核、教學交接</span></li>
+      </ul>
+      <div class="risk">⚠ 錄音品質或命名要重錄；字幕時間軸與格式</div>
+      <div class="dep">依賴：P2 課堂內容、P3 模板、Nancy 錄音素材</div></div>
+
+    <div class="card"><div class="c-head" style="--c:var(--sticky-gray)"><h3>P6 產品化與總控</h3><span class="tot">約 5 週</span></div>
+      <ul class="items">
+        <li><span>確認第一門錄播課與銷售平台</span></li>
+        <li><span>教材資產庫：欄位、分類、搜尋</span></li>
+        <li><span>營運 Dashboard</span></li>
+        <li><span>銷售頁、報名、付款、自動交付</span></li>
+        <li><span>第一門課上架、端到端購買測試</span></li>
+        <li><span>整合測試、發布、權限檢查</span></li>
+        <li><span>溝通、營運教學、文件交接</span></li>
+      </ul>
+      <div class="risk">⚠ 平台 API／金流不符需求；課程素材沒整理</div>
+      <div class="dep">依賴：前階段驗收、P5 片段庫、第一門課素材</div></div>
+
+  </div>
+
+  <p class="legend">對照文件：06_roadmap.html（階段順序）・11_Phase1-6_手繪示意.html（各階段內容）・09 第二階段定案</p>
+</div>
+</body>
+</html>
